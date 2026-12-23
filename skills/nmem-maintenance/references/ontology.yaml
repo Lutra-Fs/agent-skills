@@ -1,0 +1,257 @@
+# Example domain vocabulary, as text.
+#
+# This file IS an ontology template. Export your own with
+# `nmem fs cat /ontology/ontology.yaml`, edit it, and import it: the import
+# always shows you exactly what would change before anything is written.
+#
+# policy decides what happens to a type you have not declared here:
+#   observe  keep it exactly as written, count it, leave it grey on the graph
+#   guide    keep it, ask the agent to say why, and queue it for your review
+#   strict   store it as CONCEPT and hold it for review
+# No policy ever fails a background write.
+#
+# Keys are UPPERCASE_WITH_UNDERSCORES. aliases are other spellings that mean
+# the same type, in any language, so renaming a type is just moving its old
+# key into aliases. labels gives a type its display name per language
+# (labels: then two-space-indented lines like zh: 细胞系).
+# properties lists the details a type is expected to carry, as `- name:`
+# entries with an optional hint (nothing fills them automatically yet).
+# A comment line between entries names the group of the entries after it; an
+# empty comment ends the group. Groups survive export and import.
+# revision below is the server's; it is informational and ignored on import.
+
+version: 1
+revision: 1
+policy: guide
+seedFromDefaults: true
+
+objectTypes:
+
+  # -- Events --
+  - key: EVENT
+    displayName: Event
+    labels:
+      zh: 事件
+    description: A dated occurrence or bounded period.
+    extractionHint: 'A dated occurrence or bounded period: a placement, an exam sitting, an incident, a deadline, a launch, a trip.'
+    group: Events
+    examples: [Q2 product launch, annual conference]
+
+  # -- Ideas --
+  - key: CONCEPT
+    displayName: Concept
+    labels:
+      zh: 概念
+    description: An abstract idea.
+    extractionHint: 'An abstract idea or named concept: cognitive load, scaffolding, learner agency, formative assessment, psychological safety.'
+    group: Ideas
+    examples: [cognitive load, scaffolding, learner agency]
+  - key: METHOD
+    displayName: Method
+    labels:
+      zh: 方法
+    description: A named way of doing something.
+    extractionHint: 'A named way of doing something: a teaching practice (explicit instruction, worked examples), a research method (triangulation), an algorithm (XGBoost, binary search). A physical exercise is an EXERCISE.'
+    group: Ideas
+    aliases: [TECHNIQUE]
+    examples: [explicit instruction, worked examples, binary search]
+  - key: PRINCIPLE
+    displayName: Principle
+    labels:
+      zh: 原则
+    description: A principle or heuristic of general validity.
+    extractionHint: 'A principle or heuristic of general validity, true whoever applies it: KISS, minimum privilege, fail closed, constructive alignment, evidence hierarchy.'
+    group: Ideas
+    examples: [KISS, minimum privilege, fail closed]
+  - key: PROCESS
+    displayName: Process
+    labels:
+      zh: 流程
+    description: A multi-step procedure or workflow.
+    extractionHint: 'A multi-step procedure or workflow that unfolds over time: accreditation, lesson planning, CI/CD, a review cycle, an application process.'
+    group: Ideas
+    examples: [CI/CD, lesson planning, review cycle]
+  - key: STANDARD
+    displayName: Standard
+    labels:
+      zh: 标准与法规
+    description: 'A standard, specification, law or formal criterion.'
+    extractionHint: 'A technical standard, specification, protocol or format (APA 7, WebAuthn, RFC 5234), a law or regulation, or a formal framework or criterion.'
+    group: Ideas
+    examples: [APA 7, WebAuthn, RFC 5234]
+  - key: THEORY
+    displayName: Theory
+    labels:
+      zh: 理论
+    description: A named theory from scholarship.
+    extractionHint: 'A named theory, model or taxonomy from scholarship: Cognitive Load Theory, Self-Determination Theory, Bloom''s taxonomy, ZPD.'
+    group: Ideas
+    examples: [Cognitive Load Theory, Bloom's taxonomy, ZPD]
+
+  # -- People and places --
+  - key: COMMUNITY
+    displayName: Group of people
+    labels:
+      zh: 人群
+    description: A group of people who share a trait or a membership.
+    extractionHint: 'A group of people who share a trait or a membership: EAL/D learners, beginning teachers, open-source maintainers. A position one person holds is a ROLE.'
+    group: People and places
+    examples: [beginning teachers, open-source maintainers]
+  - key: FACILITY
+    displayName: Building or room
+    labels:
+      zh: 场所
+    description: 'A room, building or campus, or a fixture inside one.'
+    extractionHint: 'A room, building or campus where things happen, or a fixture inside one: a library, classroom, campus, clinic, station, service hub.'
+    group: People and places
+    examples: [Main Library, Computer Lab, Resource Centre]
+  - key: LOCATION
+    displayName: Location
+    labels:
+      zh: 地点
+    description: A named place on the map.
+    extractionHint: 'A place on the map: a suburb, town, city, region, state or country. A building or room is a FACILITY; an institution is an ORGANIZATION.'
+    group: People and places
+    aliases: [PLACE, REGION]
+    examples: [Sydney, New South Wales, Australia]
+  - key: ORGANIZATION
+    displayName: Organization
+    labels:
+      zh: 机构
+    description: A named organisation.
+    extractionHint: 'An organisation with a name of its own: a school, university, government body, regulator, employer, agency, union or company.'
+    group: People and places
+    examples: [Acme Corp, State University, Standards Board]
+  - key: PERSON
+    displayName: Person
+    labels:
+      zh: 人物
+    description: A named human being.
+    extractionHint: 'A person with a name of their own. A position with no name attached is a ROLE; a group of people is a COMMUNITY.'
+    group: People and places
+    examples: [Alice Smith, Dr Jane Doe]
+  - key: ROLE
+    displayName: Role
+    labels:
+      zh: 职业角色
+    description: A position or profession named without a person.
+    extractionHint: 'A position, profession or official title with no person attached: team lead, supervising teacher, staff engineer, occupational therapist.'
+    group: People and places
+    examples: [team lead, supervising teacher, staff engineer]
+
+  # -- Physical world --
+  - key: DEVICE
+    displayName: Device
+    labels:
+      zh: 设备
+    description: A physical device or piece of hardware.
+    extractionHint: 'A physical device or piece of hardware: laptop, phone, hardware security key, router, air purifier.'
+    group: Physical world
+    examples: [MacBook Pro, YubiKey, Apple Watch]
+  - key: EXERCISE
+    displayName: Exercise
+    labels:
+      zh: 训练动作
+    description: A physical exercise or training session.
+    extractionHint: 'A physical exercise or training session named as a movement or a protocol: split squats, incline walking, Zone 2 training, deadlifts, HIIT.'
+    group: Physical world
+    examples: [split squats, incline walking, Zone 2 training]
+  - key: PRODUCT
+    displayName: Product
+    labels:
+      zh: 产品
+    description: A product bought or used as a consumer.
+    extractionHint: 'A product the owner buys or uses as a consumer: a supplement, appliance, vehicle, or everyday item.'
+    group: Physical world
+    examples: [creatine, espresso machine, compact sedan]
+
+  # -- Software --
+  - key: MODEL
+    displayName: AI model
+    labels:
+      zh: 模型
+    description: A named AI model.
+    extractionHint: 'A named AI model or model version.'
+    group: Software
+    examples: [Claude Sonnet, Gemini Pro, GPT-4o]
+  - key: SKILL
+    displayName: Skill
+    labels:
+      zh: 技能
+    description: 'An agent skill: a SKILL.md folder.'
+    extractionHint: 'An agent skill: a named SKILL.md folder an AI agent loads (nmem-maintenance, converge-memories, writing-for-agents).'
+    group: Software
+    examples: [nmem-maintenance, converge-memories, writing-for-agents]
+  - key: SYSTEM
+    displayName: System
+    labels:
+      zh: 系统
+    description: A whole system or stack with parts that work together.
+    extractionHint: 'A whole system or stack with parts that work together: infrastructure the owner runs or depends on (Home Assistant, PostgreSQL), an operating system (macOS, Linux), or an organisation''s platform.'
+    group: Software
+    examples: [Home Assistant, PostgreSQL, macOS]
+  - key: TOOL
+    displayName: Software
+    labels:
+      zh: 软件
+    description: Software the owner runs or uses.
+    extractionHint: 'Software the owner runs or uses: an app, a CLI, a library, a package, a command, an online platform, a hosted service or API (ripgrep, Docker, GitHub, Notion, Fastmail). An AI model is a MODEL; a skill is a SKILL; a whole stack is a SYSTEM.'
+    group: Software
+    aliases: [APPLICATION, PLATFORM, SERVICE]
+    examples: [ripgrep (rg), Docker, GitHub, Notion, Fastmail]
+
+  # -- Study and credentials --
+  - key: COURSE
+    displayName: Subject or course
+    labels:
+      zh: 课程与科目
+    description: 'A school subject, syllabus course or university unit.'
+    extractionHint: 'A subject the owner teaches or studied, or a course named by its code or title: Mathematics, Computer Science, CS101, MATH201.'
+    group: Study and credentials
+    aliases: [SUBJECT]
+    examples: [CS101, MATH201, Mathematics]
+  - key: CREDENTIAL
+    displayName: Certificate or credential
+    labels:
+      zh: 证书与资格
+    description: 'A certificate, licence, clearance or status an authority awards.'
+    extractionHint: 'A certificate, licence, clearance, registration or status an authority awards, which the owner holds or needs: First Aid certificate, professional accreditation, driver licence.'
+    group: Study and credentials
+    examples: [First Aid certificate, professional accreditation]
+
+  # -- Work and records --
+  - key: DATASET
+    displayName: Dataset
+    labels:
+      zh: 数据集
+    description: A named body of data.
+    extractionHint: 'A named body of data: survey results, health export, training records, a database dump, an export.'
+    group: Work and records
+    examples: [Apple Health Export, benchmark dataset]
+  - key: DOCUMENT
+    displayName: Document
+    labels:
+      zh: 文档
+    description: A named document or file.
+    extractionHint: 'A named document or file: a syllabus, a policy, a lesson plan, a form, a report, a README, a CV, a cover letter.'
+    group: Work and records
+    examples: [Architecture Decision Record, Enrolment Policy, AGENTS.md]
+  - key: PROJECT
+    displayName: Project
+    labels:
+      zh: 项目与作业
+    description: A piece of work with something to deliver.
+    extractionHint: 'A piece of work with something to deliver: a coding project or repository, an assignment or assessment task, a job application, a planned course of work.'
+    group: Work and records
+    examples: [agent-skills, Q3 Migration, Capstone Project]
+  - key: PUBLICATION
+    displayName: Publication
+    labels:
+      zh: 文献与媒体
+    description: A published or posted work.
+    extractionHint: 'A published or posted work: a paper, book, chapter, report, article, video, blog post, recording or channel.'
+    group: Work and records
+    aliases: [MEDIA]
+    examples: [Hattie & Timperley (2007), Black & Wiliam (1998)]
+
+linkTypes: []

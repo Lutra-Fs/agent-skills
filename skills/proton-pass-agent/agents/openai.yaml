@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proton Pass AI Agent"
+  short_description: "Use scoped Proton Pass access with audit reasons"
+  default_prompt: "Use $proton-pass-agent to access the required Proton Pass secret through a least-privilege AI-agent session with a specific audit reason."

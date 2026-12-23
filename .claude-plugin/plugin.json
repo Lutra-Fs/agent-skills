@@ -1,0 +1,31 @@
+{
+  "name": "agent-skills",
+  "version": "0.1.0",
+  "description": "Workflow and CLI agent skills: browser quirks, calendula, converge-memories, himalaya, job-application-prep, maa-cli, messages, nmem-maintenance, and proton-pass-agent.",
+  "author": {
+    "name": "Lutra-Fs"
+  },
+  "repository": "https://github.com/Lutra-Fs/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "cli",
+    "email",
+    "calendar",
+    "messages",
+    "memory",
+    "secrets",
+    "automation"
+  ],
+  "skills": [
+    "./skills/browser-quirks",
+    "./skills/calendula",
+    "./skills/converge-memories",
+    "./skills/himalaya",
+    "./skills/job-application-prep",
+    "./skills/maa-cli",
+    "./skills/messages",
+    "./skills/nmem-maintenance",
+    "./skills/proton-pass-agent"
+  ]
+}

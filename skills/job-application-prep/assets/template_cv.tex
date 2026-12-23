@@ -1,0 +1,111 @@
+%!LW recipe=latexmk (xelatex)
+% ============================================================
+% Anonymized 1-Page CV Template (XeLaTeX + Lato)
+% Replace every {{PLACEHOLDER}} with confirmed facts.
+% Remove unused sections or adjust section titles to match the JD.
+% ============================================================
+\documentclass[a4paper,10pt]{article}
+
+% --- PACKAGES ---
+\usepackage[margin=0.95cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{needspace}
+
+% --- STYLING ---
+\definecolor{primary}{RGB}{0,102,204}
+\definecolor{secondary}{RGB}{102,102,102}
+
+\setmainfont{Lato}
+\pagestyle{empty}
+\linespread{0.97}
+
+\titleformat{\section}{\large\bfseries\color{primary}}{}{0em}{}[\vspace{-2pt}\titlerule\vspace{3pt}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0em}{}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+
+\setlist[itemize]{leftmargin=12pt, topsep=2pt, itemsep=2.5pt, parsep=0pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=primary,
+    pdfborder={0 0 0}
+}
+
+% --- DOCUMENT START ---
+\setcounter{secnumdepth}{0}
+\begin{document}
+
+% --- HEADER ---
+\begin{center}
+{\Large\textbf{{{FULL_NAME}}}}\\[3pt]
+{\normalsize\textcolor{secondary}{{{TARGET_HEADLINE}}}}\\[4pt]
+{\small {{LOCATION}} \textbar{} \href{mailto:{{EMAIL}}}{{{EMAIL}}} \textbar{} {{PHONE}}}
+\end{center}
+
+\vspace{2pt}
+
+% --- RIGHT TO WORK & CLEARANCES ---
+\section{Right to Work \& Clearances}
+\begin{itemize}[label={}]
+  \item \textbf{Clearances:} {{CLEARANCES}}
+  \item \textbf{Working rights:} {{WORKING_RIGHTS}}
+  \item \textbf{Certifications:} {{CERTIFICATIONS}}
+\end{itemize}
+
+% --- PROFILE ---
+\section{Profile}
+\begin{itemize}[label={}]
+  \item {{PROFILE_SUMMARY_1}}
+  \item {{PROFILE_SUMMARY_2}}
+  \item {{PROFILE_ROLE_FIT}}
+  \item {{PROFILE_AVAILABILITY_AND_COMMUTE}}
+\end{itemize}
+
+% --- RELEVANT EXPERIENCE ---
+\section{{{RELEVANT_EXPERIENCE_SECTION_TITLE}}}
+
+\subsection*{\textbf{{{ROLE_1_TITLE}} --- {{ROLE_1_ORG}}} \hfill \textit{{{ROLE_1_DATES}}}}
+\textcolor{secondary}{{{ROLE_1_SUBTITLE}}}
+\begin{itemize}
+  \item {{ROLE_1_BULLET_1}}
+\end{itemize}
+
+\subsection*{\textbf{{{ROLE_2_TITLE}} --- {{ROLE_2_ORG}}} \hfill \textit{{{ROLE_2_DATES}}}}
+\begin{itemize}
+  \item {{ROLE_2_BULLET_1}}
+\end{itemize}
+
+% --- WORK EXPERIENCE ---
+\section{Work Experience}
+
+\subsection*{\textbf{{{WORK_1_TITLE}} --- {{WORK_1_ORG}}} \hfill \textit{{{WORK_1_DATES}}}}
+\begin{itemize}
+  \item {{WORK_1_BULLET_1}}
+\end{itemize}
+
+% --- EDUCATION ---
+\section{Education}
+
+\subsection*{\textbf{{{DEGREE_1_NAME}}} \hfill \textit{{{DEGREE_1_DATES}}}}
+\textcolor{secondary}{{{DEGREE_1_INSTITUTION}}}
+
+\vspace{3pt}
+\subsection*{\textbf{{{DEGREE_2_NAME}}} \hfill \textit{{{DEGREE_2_DATES}}}}
+\textcolor{secondary}{{{DEGREE_2_INSTITUTION}}}
+
+% --- SKILLS & AVAILABILITY ---
+\section{Skills \& Availability}
+\begin{itemize}[label={}]
+  \item \textbf{Technical / Tools:} {{SKILLS_TOOLS}}
+  \item \textbf{Languages:} {{SKILLS_LANGUAGES}}
+  \item \textbf{Availability:} {{AVAILABILITY_SUMMARY}}
+\end{itemize}
+
+\end{document}

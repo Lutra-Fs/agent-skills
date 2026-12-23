@@ -1,0 +1,25 @@
+{
+  "name": "lutra-agent-skills",
+  "owner": {
+    "name": "Lutra-Fs"
+  },
+  "description": "Personal workflow and CLI agent skills for email, calendars, Apple Messages, Proton Pass, Nowledge Mem, browser automation, job applications, and MAA CLI.",
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "Workflow and CLI agent skills: browser quirks, calendula, converge-memories, himalaya, job-application-prep, maa-cli, messages, nmem-maintenance, and proton-pass-agent.",
+      "category": "productivity",
+      "keywords": [
+        "agent-skills",
+        "cli",
+        "email",
+        "calendar",
+        "messages",
+        "memory",
+        "secrets",
+        "automation"
+      ]
+    }
+  ]
+}
