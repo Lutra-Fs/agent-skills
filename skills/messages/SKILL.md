@@ -61,10 +61,10 @@ metadata:
 
 | 需求 | 命令 |
 |---|---|
-| 会话列表 | `imsg chats --limit 20 --json`（按名/号模糊查用 `python3 scripts/messages_db.py chats --query <词>`） |
-| 读历史 | `imsg history --chat-id <rowid> --limit N --json`（支持 `--attachments` / `--start` / `--end`；按 `guid` 读或取 `date_edited`/`date_delivered` 用 `python3 scripts/messages_db.py read --chat <guid> --limit N`） |
+| 会话列表 | `imsg chats --limit 20 --json`（按名/号模糊查用 `python3 "<SKILL_ROOT>/scripts/messages_db.py" chats --query <词>`） |
+| 读历史 | `imsg history --chat-id <rowid> --limit N --json`（支持 `--attachments` / `--start` / `--end`；按 `guid` 读或取 `date_edited`/`date_delivered` 用 `python3 "<SKILL_ROOT>/scripts/messages_db.py" read --chat <guid> --limit N`） |
 | 搜索 / 统计 | `imsg search --query <词> --json` / `imsg stats --json` |
-| 放行表 | `python3 scripts/messages_db.py allowlist list\|add\|remove` |
+| 放行表 | `python3 "<SKILL_ROOT>/scripts/messages_db.py" allowlist list\|add\|remove` |
 | 实时监视 | `imsg watch --json`（支持 `--reactions`、`--participants`、`--since-rowid`、`--convert-attachments`） |
 
 先完成只读查询再打开 GUI——任意设备打开会话都会推进 frontier 使 `unread_count` 归零。
