@@ -13,7 +13,7 @@ metadata:
 
 # messages — `imsg` CLI + `cua-driver` GUI
 
-操作本机 macOS 信息（iMessage / SMS）。混合引擎：**读取 / 搜索 / 统计 / 监视 / 发送走 `imsg` CLI**；**tapback / 编辑已发送走 `cua-driver` GUI**；GUI 读取仅在 Full Disk Access 被拒且用户不授权时作为后备。
+操作本机 macOS 信息（iMessage / SMS）。混合引擎：**读取 / 搜索 / 统计 / 监视 / 发送走 `imsg` CLI**；**tapback / 编辑已发送走 `cua-driver` GUI**；GUI 读取仅在 Full Disk Access 被拒且用户不授权时作为后备。`cua-driver` 是可选的外部 CLI 依赖：只有 GUI 路线（tapback / edit / 发送降级 / FDA 被拒读取）需要它，`imsg` 路线不依赖；未安装时 GUI 路线按边界第 8 条拒绝。
 
 ## 规范词约定
 
@@ -38,7 +38,7 @@ metadata:
 | `may_have_completed` / `still_in_flight` / ghost-row | 交付结果不确定 | 你 MUST NOT 自动重试或切 GUI 重发（防重复发送）；如实上报并请用户在 Messages.app 目视确认 |
 
 7. **变异操作（`tapback` / `edit` / `undo_send`）**：`tapback`（经典 6 种，⌘T）与 `edit`（15 分钟内、每条 ≤5 次、仅 iMessage，⌘E）按「审批 → 执行 → 快照 + DB 复核」执行；验证失败或不确定时如实上报“无法确认是否完成，重试可能造成重复/误删”。变异类不适用 `send` 的重试/降级规则，未经用户明确指示你 MUST NOT 重试（防误删 tapback 或消耗编辑上限）。SMS 会话直接拒绝 `edit` / `undo_send`；`undo_send`（2 分钟窗）仅提供手动指引。
-8. **零前台焦点纪律**：执行 GUI 动作时，你 MUST NOT 抢占用户 frontmost 应用，默认 `background` 交付；`delivery_mode:"foreground"` 仅限单次证据后反应；持续性前台面板（如 `Send File…`）须先获用户同意。若 `cua-driver` 不可用，直接拒绝 GUI 路线并说明原因。
+8. **零前台焦点纪律**：执行 GUI 动作时，你 MUST NOT 抢占用户 frontmost 应用，因为用户正在进行的操作会被焦点切换打断；默认 `background` 交付，`delivery_mode:"foreground"` 仅限单次证据后反应，持续性前台面板（如 `Send File…`）须先获用户同意。操作阶梯见 [`references/gui-modes.md`](references/gui-modes.md)「焦点纪律」。若 `cua-driver` 不可用，直接拒绝 GUI 路线并说明原因。
 
 ## 路由总览
 
@@ -74,7 +74,7 @@ metadata:
 1. **纯文本发送**：从 `imsg chats --json` 取稳定 `guid`/`id`（多候选列给用户选），新目的地用 `--to <E.164/iMessage 邮箱>`。过边界第 3–5 条后执行：
    ```bash
    imsg send --chat-guid "iMessage;+;chatXXXXXXXX" --text "<批准文本>" --json
-   # 新联系人：imsg send --to "+8613800138000" --text "<批准文本>" --json
+   # 新联系人：imsg send --to "+15550100123" --text "<批准文本>" --json
    # 可选：--service imessage|sms、--no-sms-fallback
    ```
    按三态决策表校验（换默认发送号码需在 Messages 设置修改）。
@@ -92,4 +92,4 @@ metadata:
 
 ## 排障与参考
 
-先读工具 stderr，按类查表：① 发送三态与额度见边界第 5–6 条；② GUI/降级见 [`references/gui-modes.md`](references/gui-modes.md)；③ ghost-row、SMS 转发、frontier 语义与字段对照见 [`references/engineering-notes.md`](references/engineering-notes.md)；④ AX/驱动速查见 [`references/cua-cheatsheet.md`](references/cua-cheatsheet.md)、[`references/messages-app-ax-map.md`](references/messages-app-ax-map.md)。
+先读工具 stderr，按类查表：① 发送三态与额度见边界第 5–6 条；② GUI/降级见 [`references/gui-modes.md`](references/gui-modes.md)；③ ghost-row、SMS 转发、frontier 语义与字段对照见 [`references/watch-mode.md`](references/watch-mode.md)；④ AX/驱动速查见 [`references/cua-cheatsheet.md`](references/cua-cheatsheet.md)、[`references/messages-app-ax-map.md`](references/messages-app-ax-map.md)。

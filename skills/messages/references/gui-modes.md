@@ -20,14 +20,12 @@
 3. **发后验证**：快照（气泡角标 / "Edited" 标记 / 消息消失）+ **DB 复核**（reactions 变化或 `date_edited` 非空）。验证不确定时如实上报，按 `SKILL.md` 边界第 7 条你 MUST NOT 自动重试（`tapback` 重按 = 误删；`edit` 重试消耗 5 次限额）。SMS 会话直接拒绝 `edit`/`undo_send`。
 
 
-### 焦点纪律（无前台原则，先于一切 GUI 动作）
+### 焦点纪律（边界第 8 条的操作阶梯，先于一切 GUI 动作）
 
-本 skill 的 GUI 自动化必须做到"用户正在用的前台应用全程不被打扰"。
 AppleScript 的 `activate`/`keystroke` 模式天然抢焦点，因此 **GUI 路线禁用
 直接 AppleScript/osascript/`open`/cliclick 驱动 UI**。例外：`imsg send` 的
 headless AppleScript surface（Apple Events 调用 Messages，不经 UI、不抢
-焦点）是 0.4.0 起的发送主路线，不受此禁。cua 路线内部按以下阶梯约束
-自己：
+焦点）是发送主路线，不受此禁。cua 路线按以下阶梯守住边界：
 
 1. **默认 background，零焦点变化**：
    - `launch_app` 是零激活拉起（平台 launch 原语开隐藏窗口）；
@@ -84,7 +82,7 @@ cua-driver get_window_state '{"pid":123,"window_id":456,"session":"messages-1"}'
 不同，别混用**：`messages_db.py read` 的 reaction 带 `kind`（0–5 =
 数字 − 1，自定义 emoji 在本体字段）；`imsg history` 的 reaction 是
 `{id, sender, emoji, type: "custom"|标准名, is_from_me, created_at}`
-（2026-09-29 chat 34 实测样本）。数字映射表只服务 ⌘T 发送侧：
+（实测样本）。数字映射表只服务 ⌘T 发送侧：
 
 | 数字 | tapback | kind | read 输出 type |
 | --- | --- | --- | --- |
@@ -151,7 +149,7 @@ emoji tapback 时如实说明，让其手动操作（读取侧已完整支持）
    替换，取更可靠者）。
 6. `press_key '{"pid":P,"key":"return"}'` 提交（取消 = `escape`）。
 7. **执行后验证（两层）**：① 快照：气泡文本已更新、下方出现 "Edited"
-   标记（AXStaticText）；② **DB 复核**：用 `scripts/messages_db.py read --chat <guid>`
+   标记（AXStaticText）；② **DB 复核**：用 `python3 "<SKILL_ROOT>/scripts/messages_db.py" read --chat <guid>`
    确认该 ROWID 的 `date_edited` 非空且 `text` = 新文本（`imsg history` 不输出 `date_edited`）。
 8. **失败模式**：⌘E 无反应（超窗/非 iMessage/SMS）→ 如实上报；提交后
    DB 未变 → 上报不确定性，**不自动重试**（15 分钟内只有 5 次，重试
@@ -195,11 +193,10 @@ cua-driver 无前台纪律下**无法后台驱动**（后台 `right_click`/AXSho
 
 ## GUI 错误表
 
-以下症状按本表处理；`imsg` 与通用报错见 `SKILL.md`「排障与参考」及边界第 5–6 条。
+以下症状按本表处理；`imsg` 报错见 `SKILL.md`「排障与参考」及边界第 5–6 条，驱动级报错（token 失效、窗口归属、权限等）见 [`references/cua-cheatsheet.md`](cua-cheatsheet.md)「常见错误一句话」。
 
 | 症状 | 判断 | 动作 |
 | --- | --- | --- |
-| `No cached AX state` / `stale_element_token` | 跨快照复用 token | 重新 `get_window_state` 取新 token |
 | type_text 后树/像素显示没写进去 | AX 层撒谎或后台丢事件 | 阶梯升级 px → foreground，重验证 |
 | 发送后验证不通过（cua-driver 降级路线） | 结果不确定 | 上报不确定性，不得自动重发 |
 | 粘贴后无附件预览 / value 变纯路径文本（降级路线） | 该会话/类型不接受文件粘贴 | 全选清空 composer（恢复操作）→ 转降级 `Conversation → Send File…`（前台像素，最后手段） |

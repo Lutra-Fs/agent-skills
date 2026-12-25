@@ -1,12 +1,12 @@
 ---
 name: job-application-prep
-description: "Job application preparation. Use to assess a job ad for fit or pay; to write or edit a CV, cover letter, selection criteria, short statement (EOI, cadetship, scholarship) or screening answers."
+description: "Job application preparation for Australian employers. Use to assess a job ad for fit or pay; to write or edit a CV, cover letter, selection criteria, short statement (EOI, cadetship, scholarship) or screening answers."
 license: MIT
 ---
 
 # Job Application Prep
 
-Every claim in an application is **traceable**: to `nmem`, a document the user gave you, or something they said in this conversation. Plans are written as plans, and qualifiers keep the strength they used.
+Every claim in an application is **traceable**: to the user's career notes or memory store, a document the user gave you, or something they said in this conversation. Plans are written as plans, and qualifiers keep the strength they used.
 
 The user submits. Stop at ready-to-submit unless they authorise submission in this conversation.
 
@@ -26,7 +26,7 @@ Done when every requirement in the ad has a row and every gap is stated plainly.
 
 ## 2. Facts
 
-Gather the candidate's latest confirmed facts from `nmem` (`nmem --json m search`) or user-supplied career notes and CV files:
+Gather the candidate's latest confirmed facts from their career notes, CV files, or memory store (ask once where these live and keep the answer for later runs):
 
 - working rights, clearances and accreditation
 - contact details
@@ -38,7 +38,7 @@ Done when each fact is confirmed or on the list of open items.
 
 ## 3. Write
 
-Files go in `<applications-dir>/<year>_<employer>_<role>/`, for example:
+Files go in `<applications-dir>/<year>_<employer>_<role>/`. Ask once where `<applications-dir>` lives and keep the answer for later runs; with no preference, use `~/Documents/applications/`. For example:
 
 - `<Name>_CV_<Employer>.tex` and `.pdf`
 - `cover_letter_seek.md`, plus `cover_letter_seek.txt` for portal text boxes
@@ -68,10 +68,10 @@ Done when each required document exists and every claim in it is traceable.
 
 ## 4. Check
 
-Build the CV with `scripts/build_cv.sh <app-dir> <cv.tex> <cv.pdf> <pages|any>` and look at `/tmp/cv_check.png` for alignment, page breaks and overflow. A missing font or `xelatex` is a blocker to report, not a reason to substitute.
+Build the CV with `<SKILL_ROOT>/scripts/build_cv.sh <app-dir> <cv.tex> <cv.pdf> <pages|any>` (`<SKILL_ROOT>` is this skill's directory) and look at `/tmp/cv_check.png` for alignment, page breaks and overflow. A missing font or `xelatex` is a blocker to report, not a reason to substitute.
 
 Read all documents side by side: dates, roles, working rights and availability agree.
 
-Update the `nmem` record (if used) or application notes for this employer and role with file versions, open items and status (`unsubmitted` until the user says otherwise). Correct any record they corrected today.
+Update the user's notes or memory record for this employer and role (if they keep one) with file versions, open items and status (`unsubmitted` until the user says otherwise). Correct any record they corrected today.
 
 Done when the CV has been inspected, the documents agree, and the user has the file list, the open items and the submission status.

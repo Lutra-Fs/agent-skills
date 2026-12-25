@@ -10,7 +10,7 @@ Open-source [Agent Skills](https://agentskills.io) for everyday CLI workflows, p
 | `calendula` | Managing calendars, events, and VTODO reminders via the `calendula` CLI with explicit CalDAV write and read-back contracts. |
 | `converge-memories` | Converging Nowledge Mem records for a single term (course, project, person, or topic) into a few authoritative records after owner approval. |
 | `himalaya` | Reading, searching, drafting, sending, and organizing email via the `himalaya` CLI with safe two-step submit-and-archive recovery. |
-| `job-application-prep` | Assessing job ads and preparing traceable CVs (XeLaTeX), cover letters, selection criteria, short statements, and screening answers. |
+| `job-application-prep` | Assessing Australian job ads and preparing traceable CVs (XeLaTeX), cover letters, selection criteria, short statements, and screening answers. |
 | `maa-cli` | Configuring, dry-run validating, and running Arknights tasks via `maa-cli` with verified macOS/PlayCover pitfalls and explicit execution boundaries. |
 | `messages` | Reading, searching, watching, and sending Apple Messages (iMessage/SMS) on macOS via `imsg` CLI and `cua-driver` GUI (`tapback`/`edit`). |
 | `nmem-maintenance` | Reviewing Nowledge Mem flags, repairing `EVOLVES` history, governing crystals/labels/entities/Rules/Policy/ontology, scoped cleanups, and diagnostics. |
@@ -25,17 +25,13 @@ claude plugin marketplace add Lutra-Fs/agent-skills
 claude plugin install agent-skills@lutra-agent-skills
 ```
 
-### Magpie
+### Other Agent Skills clients
 
-Add `https://github.com/Lutra-Fs/agent-skills` as a skill repository in Magpie, or clone it into your local library and link the skills you want.
-
-### Generic Agent Skills clients
-
-Clone the repository and copy or symlink individual folders under `skills/` into your agent's skills directory (for example, `~/.agents/skills/`):
+Any client that reads [Agent Skills](https://agentskills.io) folders can use these skills: add this repository as a skill source in the client, or clone it and copy or symlink individual folders under `skills/` into the client's skills directory (for example, a `.agents/skills/` directory):
 
 ```bash
 git clone https://github.com/Lutra-Fs/agent-skills.git
-ln -s "$PWD/agent-skills/skills/<skill-name>" ~/.agents/skills/<skill-name>
+ln -s "$PWD/agent-skills/skills/<skill-name>" <skills-dir>/<skill-name>
 ```
 
 ## License

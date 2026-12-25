@@ -8,9 +8,9 @@ A Rule is a short standing behavior instruction across many tasks, at the narrow
 
 ### Writing a Rule
 
-Write Rules following concise agent-instruction craft (`writing-for-agents`). For example, a label Rule rewrite (417 → 301 characters) illustrates the pattern:
+Write Rules following concise agent-instruction craft (`writing-for-agents`). For example, a label Rule rewrite illustrates the pattern:
 
-- **Say what the default does not.** Page the store before keeping a clause: the label Rule's count, reuse and kebab-case clauses restated the distiller's built-in behaviour (the docs: *the system assigns 2–4 labels and reuses your existing labels*; over-five labels were 0% before the Rule existed). What only a Rule could say was that a label is a *domain* and what stays out of one. A clause the reader already obeys is a no-op that spends every turn's context.
+- **Say what the default does not.** Page the store before keeping a clause: the label Rule's count, reuse and kebab-case clauses restated the distiller's built-in behaviour (the docs: *the system assigns 2–4 labels and reuses your existing labels*). What only a Rule could say was that a label is a *domain* and what stays out of one. A clause the reader already obeys is a no-op that spends every turn's context.
 - **One leading word, defined in the owner's terms.** `domain` carries the owner's own definition (a word they would pick from a filter list to recall a group of memories); the Rule uses the word and the definition once.
 - **Prefer the positive form; use `Do not` sparingly.** Default to stating what to do ("Give it 2–4 labels", "stays out"), because a prohibition drags the forbidden move into context. Add an explicit prohibition ("Do not…") only with caution, for a verified high-cost boundary where positive phrasing alone does not hold (as in official [Rules](https://mem.nowledge.co/docs/concepts/rules) examples).
 - **No environment in the text.** A command name is a lookup the environment answers and a cache that goes stale; the Rule carries the reason, not the command.
@@ -19,7 +19,7 @@ Write Rules following concise agent-instruction craft (`writing-for-agents`). Fo
 
 ### Learned candidates
 
-`autoGuidanceSuggestions`, `autoSkillSuggestions`, and `autoSkillCurator` stay switched off under the owner's setup (high noise: three memories from one thread about one deliverable are one fact seen three times, not a standing rule).
+`autoGuidanceSuggestions`, `autoSkillSuggestions`, and `autoSkillCurator` stay switched off under the owner's setup (high noise: several memories from one thread about one deliverable are one fact seen several times, not a standing rule).
 
 - **Read the Rule, then its evidence, then the file that enforces it.** Confidence scores do not separate standing rules from one-off deliverables, retired setups, or facts already held by a skill or config file.
 - **Delete low-quality Rules; do not archive them.** Save full text first, probe-delete one and read back that evidence memories stay untouched, then delete the rest and page `/settings/rules` to confirm the count.
@@ -27,12 +27,12 @@ Write Rules following concise agent-instruction craft (`writing-for-agents`). Fo
 
 ## Skills
 
-Mem's default model ([Skills](https://mem.nowledge.co/docs/concepts/skills)) treats Mem as the primary Skill store with Checked/Proven trust badges, automatic Sharpening, and host projection. **Local-override pattern:** when a local library (such as Magpie) is the single source of truth on macOS (symlinked into local hosts), keep Mem host projections disconnected and use Mem Skills as a cloud mirror for remote MCP/KFS sessions that cannot read local symlinks.
+Mem's default model ([Skills](https://mem.nowledge.co/docs/concepts/skills)) treats Mem as the primary Skill store with Checked/Proven trust badges, automatic Sharpening, and host projection. **Local-override pattern:** when a local skill library is the single source of truth (symlinked into local hosts), keep Mem host projections disconnected and use Mem Skills as a cloud mirror for remote MCP/KFS sessions that cannot read local symlinks.
 
 - **Dismiss candidates; archive enrolled skills.** `DELETE /skills/{id}` is 405. Use `nmem skills dismiss <id> --reason "…" -y` (stamps `rejected`, resurfaces only on a new distinct occasion). Where a duplicate suggestion adds useful evidence to an active Mem Skill, `POST /skills/{skill_id}/strengthen-instead` folds its evidence in and dismisses the suggestion. Enrolled skills are `archive`d instead.
 - **Fold into existing skills rather than multiplying standalone skills.** Check live skills first, verify who the actor is (e.g., teaching vs personal writing), and check uncommitted `git diff` before adding.
-- **Import only portable skills for Cloud sessions.** `nmem skills enroll <dir> -y` lands as a draft (`write_origin: imported`); read `nmem skills show` back against local `SKILL.md`. Leave machine-bound skills (local paths/credentials) local. Mem refuses leading-underscore filenames (`_foo.py`), so enroll from a temp copy without them rather than renaming in Magpie.
-- **Keep host projections disconnected.** `nmem skills hosts` lists registered hosts; disconnect `client_projection` hosts (`nmem skills disconnect <host>`) and remove `~/.nowledge-mem/skill-projections/` so they do not collide with Magpie symlinks. Cloud sessions read active skills directly via `GET /skills`, `nmem skills match`, and KFS `/skills`.
+- **Import only portable skills for Cloud sessions.** `nmem skills enroll <dir> -y` lands as a draft (`write_origin: imported`); read `nmem skills show` back against local `SKILL.md`. Leave machine-bound skills (local paths/credentials) local. Mem refuses leading-underscore filenames (`_foo.py`), so enroll from a temp copy without them rather than renaming in the local library.
+- **Keep host projections disconnected.** `nmem skills hosts` lists registered hosts; disconnect `client_projection` hosts (`nmem skills disconnect <host>`) and remove `~/.nowledge-mem/skill-projections/` so they do not collide with the local library's symlinks. Cloud sessions read active skills directly via `GET /skills`, `nmem skills match`, and KFS `/skills`.
 - **Three conditions before moving a memory's fact into a skill (all three must hold):** the skill lacks it (read `SKILL.md`, `SPEC.md`, and relevant `references/` in full, not just keyword search), a later task will meet it again, and the environment/tool cannot answer in one lookup. Verify any stricter default against regressions before shipping.
 
 ## Memory Policy

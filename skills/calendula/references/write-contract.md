@@ -16,7 +16,7 @@ Use this procedure for event/todo creates, updates, and uncertain-write reconcil
 3. Diff intended changes and preserved properties locally, then write:
 
 ```bash
-~/.local/bin/calendula todo update <TODO-ID> edited.ics -k <LIST-ID> --if-match '<ETAG>' --json
+calendula todo update <TODO-ID> edited.ics -k <LIST-ID> --if-match '<ETAG>' --json
 ```
 
 Use `event update` for `VEVENT` resources. Pass the observed ETag including any weak indicator (the CalDAV builder handles quoting), using the same account/backend as the snapshot.
@@ -29,8 +29,8 @@ Use `event update` for `VEVENT` resources. Pass the observed ETag including any 
 Prepare the target collection, `UID`, intended content, and payload file before create:
 
 ```bash
-~/.local/bin/calendula event create -k <CAL-ID> event.ics --json
-~/.local/bin/calendula todo create -k <LIST-ID> todo.ics --json
+calendula event create -k <CAL-ID> event.ics --json
+calendula todo create -k <LIST-ID> todo.ics --json
 ```
 
 CalDAV create sends `If-None-Match: *` for its proposed resource (per-resource overwrite protection only, not account-wide UID uniqueness). Keep the returned `id`, then read that `id` back and verify `UID`, time, and content in the same collection.

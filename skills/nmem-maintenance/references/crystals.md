@@ -29,7 +29,7 @@ A method that mentions a retired tool as history stays current; the operational 
 - A numbered approval is decoded back to its full IDs before execution, and an ambiguous mapping is confirmed again.
 - Edit in the record's own voice and language, keeping domain terms in their original language.
 - Prefer the memory commands for writes: in the August 2026 cleanup an alias path under `/memories/crystals/` rejected them.
-- Respect the owner's privacy boundaries (for example, avoiding tracking another person's private health details while keeping shared decisions intact). Exam-prep material tied to one exam is archived once the exam is passed, with the pass kept in a current-state record.
+- Respect the owner's privacy boundaries: a record about another person stays out unless it carries a decision the owner shares, and material tied to a single dated event (an exam, a filing) is archived once the event has passed, with the outcome kept in a current-state record.
 
 ## Memory types
 

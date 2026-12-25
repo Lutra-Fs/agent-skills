@@ -17,13 +17,13 @@ A kind with no measurable signature is sampled first to decide whether a signatu
 
 `nmem fs grep` and memory search are candidate recall: they return active, archived, superseded, and stale paths alike, and every listing is one bounded page. Only a request for a full inventory reads every record one by one; a scoped request states the scope it read.
 
-A shape found by a script is a candidate until a second read path confirms it. On 2026-11-24 a body-length scan reported 492 active records as empty; `fs cat` showed all twelve sampled ones carried a body that repeated the title, which the scan had subtracted. The one record that was truly empty (`content: ""` in the stored record) was confirmed that way before deletion.
+A shape found by a script is a candidate until a second read path confirms it. In one pass a body-length scan reported a batch of active records as empty; `fs cat` showed that every sampled one carried a body that repeated the title, which the scan had subtracted, and only a record whose stored `content` was `""` was confirmed empty before deletion.
 
-A keyword match names a phrase, not a meaning. On 2026-11-24 the phrase "一次性" (one-off) selected 94 records; 40 were read as a sample and the batch was deleted, and 17 of the unread ones turned out to be decisions, methods, audit findings, and review conclusions in which the phrase described something else — a one-shot classification run, a one-time script, a single recovery step, defining terms once. Before a deletion, every record in the batch is read in full; a sample sizes the problem and does not discharge it. Where a phrase is the selector, the read asks what the phrase refers to in that record, not whether it appears.
+A keyword match names a phrase, not a meaning. In one pass the phrase "一次性" (one-off) selected a batch; a sample was read and the batch deleted, and many of the unread ones turned out to be decisions, methods, audit findings, and review conclusions in which the phrase described something else — a one-shot classification run, a one-time script, a single recovery step, defining terms once. Before a deletion, every record in the batch is read in full; a sample sizes the problem and does not discharge it. Where a phrase is the selector, the read asks what the phrase refers to in that record, not whether it appears.
 
 Deletion is the one disposition with no way back: `nmem memories delete` removes the record and cascades its edges, and neither the CLI nor the API restores it. The snapshot taken before the pass is the only copy; a record wrongly deleted can be re-created from it with its body intact, under a new ID and without its edges.
 
-A near-duplicate title is a candidate for reading two bodies side by side, never for removal. Of seven clusters with title similarity above 0.8, two held the same claim twice; the rest were complementary records, two different reviews of one report, or three unrelated facts that a sync had given the same title.
+A near-duplicate title is a candidate for reading two bodies side by side, never for removal. Of the clusters one pass found at title similarity above 0.8, a minority held the same claim twice; the rest were complementary records, two different reviews of one report, or unrelated facts that a sync had given the same title.
 
 A multi-keyword sweep deduplicates by record and notes whether a keyword matched the title, the body, or a label. Event-specific keywords collect better than generic ones. Synonyms escape it, so its misses are not evidence of absence, and a title rule both over-keeps and over-kills, so its hits are hand-corrected before anything is presented. Membership in an earlier triage cluster says nothing about current lifecycle: each hit gets a live read.
 
@@ -31,7 +31,7 @@ A retired tool's name reaches live records as well as dead ones. A sweep over it
 
 Before asking for approval, read every candidate in full (raw bodies and crystal syntheses, with crystal source edges), give each a ledger row, and show the complete table at once. The owner approves clusters, never a keyword list. Raw memories and crystals are separate lanes: sources of active crystals and keepers that serve several domains are protected in a raw cleanup. A crystal's restatement of a source is the synthesis itself, so it stays, and a source rewritten here carries the crystal's section with it on the owner's word for that crystal (see [crystals.md](crystals.md)).
 
-A single search hit does not make a record a duplicate. Walk the graph neighbours of each hit before judging: in an October 2026 migration of automatic memories the walk overturned four early calls, among them the reading that Alma had been retired in Nowledge Mem when it had returned to the Mac on 2026-09-24.
+A single search hit does not make a record a duplicate. Walk the graph neighbours of each hit before judging: in one migration of automatic memories the walk overturned several early calls, among them the reading that a tool had been retired when it had since returned.
 
 ## Ledger
 
@@ -51,7 +51,7 @@ A mixed cluster separates into current-status carriers, programme-level facts, s
 
 Most new records arrive from background distillation: each incremental sync of a thread distills a few memories from the new messages. They carry `source=agent` with the thread as their source, and the feed lists each run as `thread_distillation_follow_up` with its `distillation_origin`. A long thread synced through a day yields one record per step. Three shapes recur:
 
-- **A host configuration mirror** — the text of a file a runtime reads before every run (`HEARTBEAT.md`, `SOUL.md`, `AGENTS.md`). The file is the source of truth, so its copies age into contradictions; ten copies of one heartbeat file produced a third of a day's flags. The copies are archived once the file is named, and only a cross-tool preference distilled from them stays.
+- **A host configuration mirror** — the text of a file a runtime reads before every run (`HEARTBEAT.md`, `SOUL.md`, `AGENTS.md`). The file is the source of truth, so its copies age into contradictions; in one pass copies of a single heartbeat file produced a large share of a day's flags. The copies are archived once the file is named, and only a cross-tool preference distilled from them stays.
 - **A one-off instruction or temporary authorization** — an approval for one batch, a grant for one session, a "this once" request. The text often says so itself. It is an archive or forget candidate under the owner's approval, and never a standing preference.
 - **Transient state** — a status that was true for an hour. It is archived once a dated `event` carries what happened.
 
@@ -94,7 +94,7 @@ cleanup-disposition = %s"ARCHIVE_COVERED_BY_CANONICAL" / %s"ARCHIVE_NO_MIGRATION
 
 "Covered" is decided by reading the owner, not the record's topic words. Ask whether the same rule is present with the same scope and caveats, whether a mixed record's unique fragment is really carried, whether the owner fits this document type and audience, and whether the owner is itself still active. A plausible owner that has not absorbed the rule makes the row `MIGRATION_NEEDED`.
 
-A retirement reason naming a canonical record is a claim to verify, not a verdict. Of fourteen records archived in August 2026 as `covered by canonical X`, read again on 2026-11-24, two were covered (the named record was active and carried most of the retired record's content) and nine carried a third to a half of their distinctive content nowhere else — a Chinese example, a numbered list, a scoring breakdown that had never been moved. Those nine are `MIGRATION_NEEDED`; the retirement had been recorded as complete before it was. Three named no record at all. A retirement reason is read as the start of the check, and the row is closed only after the owner has been read.
+A retirement reason naming a canonical record is a claim to verify, not a verdict. Of one batch archived as `covered by canonical X` and read again later, a minority were covered (the named record was active and carried most of the retired record's content) and most carried a third to a half of their distinctive content nowhere else — a Chinese example, a numbered list, a scoring breakdown that had never been moved. Those are `MIGRATION_NEEDED`; the retirement had been recorded as complete before it was. Some named no record at all. A retirement reason is read as the start of the check, and the row is closed only after the owner has been read.
 
 ## Reconcile disagreement by cluster
 
@@ -127,7 +127,7 @@ A mid-way failure is reported in its actual state — migrated but not archived,
 
 ## Deletion and provenance guards
 
-- **Conduct files and harness settings outrank memories.** Before keeping or promoting a constraint about an agent or tool, read the file it actually loads (`SOUL.md`, `HEARTBEAT.md`, `AGENTS.md`, or harness config such as `~/.claude/settings.json`). The file on disk is the source of truth; when they disagree, the file wins and the memory is a stale mirror. A memory may hold a pointer to where a setting lives, not the setting's value as a rule.
+- **Conduct files and harness settings outrank memories.** Before keeping or promoting a constraint about an agent or tool, read the file it actually loads (`SOUL.md`, `HEARTBEAT.md`, `AGENTS.md`, or the harness's settings file). The file on disk is the source of truth; when they disagree, the file wins and the memory is a stale mirror. A memory may hold a pointer to where a setting lives, not the setting's value as a rule.
 - **Snapshot EVOLVES neighbors before deleting.** `nmem memories delete` cascades edges; snapshot every edge-sharing neighbor before deleting, read them back unchanged afterwards, and re-check `/labels/health` for newly orphaned labels.
 - **Provenance, dates, and speaker attribution.** `created` is when the record was saved, not when an event happened — do not stamp an event date when the original had none. For any `preference` or rule about the owner, check the source thread for who spoke and whether a time limit applied. Third-party tool facts (flags, APIs, versions) belong to project files or live `--help` lookups, not Mem.
 - **Protect Rule evidence only for activatable Rules.** Before holding a record solely as evidence for a `learned_candidate` Rule draft, check `/settings/rules`: drafts are not in the Context Bundle, and protecting evidence for a draft that will be deleted protects nothing.

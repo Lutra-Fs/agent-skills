@@ -58,8 +58,7 @@ cua-driver click '{"pid":123,"element_token":"s0000002a:14","session":"messages-
 # px：树认不出目标时，坐标取自同一快照的截图（窗口局部像素）
 cua-driver click '{"pid":123,"window_id":456,"x":180,"y":330}'
 
-# 点击仍没落地时的最后一级（仅对该 call；证据后反应，勿预防性使用，
-# 见 SKILL.md 边界第 8 条及 references/gui-modes.md「焦点纪律」——执行前告知用户会短暂切换前台）
+# 点击仍没落地时的最后一级（证据后反应，不预防性使用；规则见 references/gui-modes.md「焦点纪律」）
 cua-driver click '{"pid":123,"element_token":"...","delivery_mode":"foreground"}'
 ```
 
@@ -216,6 +215,5 @@ AX 恒空、后台输入被拒——面板内只能 `delivery_mode:"foreground"`
 | 动作返回 `effect:"suspected_noop"` | 升级 px；再不行对该 call `delivery_mode:"foreground"` |
 | `Accessibility permission not granted` | 停止；用户跑 `cua-driver permissions grant` |
 | `get_window_state` 树为空 + `degraded:true` | 该表面非 AX；只用截图 px 坐标操作 |
-| `off_space_or_ax_unresolved`（NSOpenPanel 等面板） | out-of-process 面板：输入/取消全部 `delivery_mode:"foreground"` |
-| 前台 `right_click` 后菜单没出现 | 前台模式"动作后还原前台"会把 NSMenu 关掉——右键菜单在无前台纪律下不可驱动，改键盘路径（⌘T/⌘E） |
-| ⌘T/⌘E 按了没反应 | 无 eligible 选中或超窗；确认 `selected:true` / 动作数组后再试一次，仍不行如实上报 |
+| `off_space_or_ax_unresolved`（NSOpenPanel 等面板） | out-of-process 面板，处理见 `gui-modes.md`「GUI 错误表」的文件选择器行 |
+| 前台 `right_click` 后菜单没出现 | 右键菜单在无前台纪律下不可驱动（原因见 `gui-modes.md` 用途 f），改键盘路径（⌘T/⌘E） |

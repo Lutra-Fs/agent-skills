@@ -30,7 +30,7 @@ CLI interface for configured email accounts. Resolve account, mailbox, and backe
 |---|---|
 | List, read, search, flag, copy, move, or delete messages | [`references/mailbox-operations.md`](references/mailbox-operations.md) |
 | Compose, reply, forward, save draft, send, or recover an incomplete send | [`references/message-composition.md`](references/message-composition.md) |
-| Pick account, mailbox, or backend (including local Fastmail route) | [`references/backend-selection.md`](references/backend-selection.md) |
+| Pick account, mailbox, or backend (including the Fastmail routes) | [`references/backend-selection.md`](references/backend-selection.md) |
 | Change config, credentials, auth, or provider setup | [`references/configuration.md`](references/configuration.md) |
 | Check binary revision baseline during skill maintenance | [`SOURCES.md`](SOURCES.md) |
 
@@ -39,7 +39,7 @@ CLI interface for configured email accounts. Resolve account, mailbox, and backe
 - Run `himalaya account list` when routing is unclear; pass an explicit account whenever multiple exist.
 - Compare `himalaya --version` (exact revision, not just semver) against `SOURCES.md` when a rule depends on binary behavior.
 - Pair every message ID with its `(account, backend, mailbox)` tuple (IMAP UIDs and JMAP IDs occupy separate namespaces).
-- You MUST NOT print credentials or tokens in tool arguments, logs, or output; keep them inside their configured secret providers.
+- You MUST NOT print credentials or tokens in tool arguments, logs, or output, because anything printed reaches the conversation and its logs; keep them inside their configured secret providers.
 
 ## Send and mutation boundaries
 

@@ -6,7 +6,7 @@ This procedure targets the installed revision recorded in [SOURCES.md](../SOURCE
 
 Completion criterion: one private artifact parses locally and matches the authorized recipients, body, threading, and decoded attachments.
 
-Choose a private working directory and file for this operation; keep it until the outcome is reconciled. In the examples, `message.eml` is that file and `fastmail` is the existing local account. Run one selected preparation command and check its exit code before continuing. Redirect stdout to the file, with no `--send`, `--save`, or `--json`.
+Choose a private working directory and file for this operation; keep it until the outcome is reconciled. In the examples, `message.eml` is that file and `fastmail` is the account alias. Run one selected preparation command and check its exit code before continuing. Redirect stdout to the file, with no `--send`, `--save`, or `--json`.
 
 New message with native attachments:
 
@@ -43,7 +43,7 @@ Compose exactly once. The builder generates a new Message-ID and MIME boundaries
 
 Completion criterion: the send acknowledgement and matching Sent copy are both recorded, or the result is reported with one of the phase outcomes below.
 
-For local Fastmail, use SMTP submission and IMAP archival. Keep a record of the send command's exit status and output before any later command can overwrite them. Run these as separate, conditional steps, not an unconditional command sequence:
+On an IMAP+SMTP route (no native submission backend), submit with SMTP and archive with IMAP as two separate steps. Keep a record of the send command's exit status and output before any later command can overwrite them. Run these as separate, conditional steps, not an unconditional command sequence:
 
 ```bash
 # Submit only after preparation, inspection, and send authorization.
@@ -67,7 +67,7 @@ himalaya message read -a fastmail -b imap -m Sent --raw SENT_UID > sent.eml
 
 Compare exact Message-ID, sender and intended recipients, subject, body, threading headers, and decoded attachment filenames/content; permit transport-added headers and encoding normalization to differ. Subject search alone, attachment count alone, and the rendered `message read` view are insufficient. If the server omitted an ID, enumerate/search Sent and read candidates across every relevant page. Treat an absent match as unresolved archival, and use the send evidence to classify submission.
 
-For a different account, apply [backend-selection.md](backend-selection.md), then verify the provider's own Sent-copy behavior. Treat the Fastmail IMAP append procedure as local to that configured route.
+For an account with a native submission backend (`jmap`/`gmail`/`msgraph`/`pimdir`), apply [backend-selection.md](backend-selection.md), then verify the provider's own Sent-copy behavior; the two-step procedure above belongs to IMAP+SMTP routes only.
 
 ## Interpret failures by phase
 
@@ -78,9 +78,9 @@ Report every send outcome with one of these four logical statuses (workflow voca
 - **Ambiguous submission (`unknown_delivery`):** a timeout, broken connection, lost response, or output failure leaves acceptance uncertain unless a protocol error conclusively proves pre-acceptance rejection. You MUST NOT retry submission after an ambiguous send until provider transaction evidence or recipient confirmation rules out duplicate delivery. Sent presence or absence alone cannot settle delivery.
 - **Verified completion (`sent`):** acknowledged submission plus matching Sent read-back (SMTP success proves server acceptance, not recipient delivery or reading).
 
-Separate submission and archival retain clear recovery boundaries: in v2.2.1 the shared handler sends first and saves second, so a single combined exit code obscures whether submission or archival failed. `-b smtp` excludes storage and `-b imap` excludes SMTP; `message send --no-save` skips a configured `message.send.save-copy`, leaving the Fastmail two-step recovery rules unchanged.
+Separate submission and archival retain clear recovery boundaries: in v2.2.1 the shared handler sends first and saves second, so a single combined exit code obscures whether submission or archival failed. `-b smtp` excludes storage and `-b imap` excludes SMTP; `message send --no-save` skips a configured `message.send.save-copy`, leaving the two-step recovery rules above unchanged.
 
-The v2.2.1 JMAP adapter imports a draft before `EmailSubmission/set`. An `"Email/import did not stage the outgoing email"` error occurs before submission; other errors can be ambiguous. Keep local Fastmail on its configured IMAP+SMTP route during recovery.
+The v2.2.1 JMAP adapter imports a draft before `EmailSubmission/set`. An `"Email/import did not stage the outgoing email"` error occurs before submission; other errors can be ambiguous. During recovery, stay on the account's configured route.
 
 ## Save a draft without sending
 

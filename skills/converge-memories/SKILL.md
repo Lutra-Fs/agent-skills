@@ -6,7 +6,7 @@ license: MIT
 
 # Converge memories
 
-Given a **term**, leave Mem holding a few **authoritative records** about it, every other record about it **superseded** into one of them, and every general method routed to the skill that owns it. Review its crystals in the same pass. Regular memories are not deleted: a superseded record stays readable behind the record that replaces it. The only deletion is of a **disposable** crystal (Vocabulary).
+Given a **term**, leave Mem holding a few **authoritative records** about it, every other record about it **superseded** into one of them, and every general method routed to the skill that owns it. Review its crystals in the same pass. Regular memories are not deleted: a superseded record stays readable behind the record that replaces it. The only deletion is of a **disposable** crystal, as defined under Vocabulary.
 
 Run one term per pass. The owner approves each plan before anything changes.
 
@@ -23,7 +23,7 @@ Run one term per pass. The owner approves each plan before anything changes.
 
 ### 1. Load the standing context
 
-Read `/context/bundle.md` and `/context/rules/` with `mem_fs`. The rules there bind every write in this pass (label vocabulary, word-limit tolerance, read-back, pointers). List `/skills` and note which skill owns which kind of method.
+Read `/context/bundle.md` and `/context/rules/` with `mem_fs`. The rules there bind every write in this pass (label vocabulary, read-back, pointers). List `/skills` and note which skill owns which kind of method.
 
 Done when you can name the rules that apply and the skills that could own a method record about this term.
 
@@ -31,9 +31,9 @@ Done when you can name the rules that apply and the skills that could own a meth
 
 Search with `memory_search` from several angles: the term's code and full name, the names of its parts (each assignment, phase, person), its key words in every language the owner writes in, and its date range with `event_date_from`/`event_date_to`. Also list `/memories/by-label` for its label. Save large results to a file and parse them rather than reading them inline.
 
-Review the term's crystals before its other records. For each crystal among the hits, read the live record, not the search hit: `get_memory_by_id` for `is_latest` and `metadata.text_author`, and `mem_fs` on `/memories/by-id/<id>` for the top-level `lifecycle_state` in its frontmatter (on this machine, `GET /memories/<id>` on the REST API returns `lifecycle_state`, `is_latest` and `review_status` together). Count a crystal in the active set only when `lifecycle_state == "active"` and `is_latest == true`; any other crystal is kept archived as it is. Do not read currency from `metadata.state`: only archiving and an `EVOLVES` revision write that field, so a new or merely edited active record has none. Whether a person confirmed a record is a separate question, answered by `review_status` or `metadata.text_author`.
+Review the term's crystals before its other records. For each crystal among the hits, read the live record, not the search hit: `get_memory_by_id` for `is_latest` and `metadata.text_author`, and `mem_fs` on `/memories/by-id/<id>` for the top-level `lifecycle_state` in its frontmatter (with direct REST access, `GET /memories/<id>` returns `lifecycle_state`, `is_latest` and `review_status` together). Count a crystal in the active set only when `lifecycle_state == "active"` and `is_latest == true`; any other crystal is kept archived as it is. Do not read currency from `metadata.state`: only archiving and an `EVOLVES` revision write that field, so a new or merely edited active record has none. Whether a person confirmed a record is a separate question, answered by `review_status` or `metadata.text_author`.
 
-Read each crystal's edges from a source that keeps every edge with its direction. On this machine, read `EVOLVES` edges from `GET /agent/evolves` on the REST API, paged with `limit` up to 200 and `offset`. `memory_neighbors` (`depth: 1`) reports an incoming `EVOLVES` edge with the other record in `source_id` and `target_id: null`, and a `source_to_crystal` edge with the citing crystal only in `crystal_id`, so a reader of `target_id` alone finds neither. Read `source_to_crystal` from `memory_neighbors` (`edge_types: "CRYSTALLIZED_FROM"`) together with the `sources` of every crystal in `list_crystals` (omit `space_id`; page with `limit` 100 and `offset`). Note for each crystal its incoming `EVOLVES` edges, its `EVOLVES` edges to active memories and their review state, its `source_to_crystal` dependencies, and the authoritative record or skill that covers its lasting content, or that none does.
+Read each crystal's edges from a source that keeps every edge with its direction. With direct REST access, read `EVOLVES` edges from `GET /agent/evolves`, paged with `limit` up to 200 and `offset`. `memory_neighbors` (`depth: 1`) reports an incoming `EVOLVES` edge with the other record in `source_id` and `target_id: null`, and a `source_to_crystal` edge with the citing crystal only in `crystal_id`, so a reader of `target_id` alone finds neither. Read `source_to_crystal` from `memory_neighbors` (`edge_types: "CRYSTALLIZED_FROM"`) together with the `sources` of every crystal in `list_crystals` (omit `space_id`; page with `limit` 100 and `offset`). Note for each crystal its incoming `EVOLVES` edges, its `EVOLVES` edges to active memories and their review state, its `source_to_crystal` dependencies, and the authoritative record or skill that covers its lasting content, or that none does.
 
 Build one inventory table: id, title, kind (outcome, reflection, process, content, method, cross-term, crystal), created date.
 
@@ -41,7 +41,7 @@ Done when two further searches with new wording add no new id, every crystal in 
 
 ### 3. Check method records against skills
 
-For each method record, read the owning skill's reference files (`mem_fs cat`). If the skill already says it, the record is superseded with nothing carried over. If the skill lacks it, write a suggestion for the skill owner in the shared suggestions document, each with: where it would go, suggested wording, where it applies, where it does not, and its source ids. When the term's requirement contradicts another term's, add a row to the document's conflict table, written as a default plus the condition that switches it.
+For each method record, read the owning skill's reference files (`mem_fs cat`). If the skill already says it, the record is superseded with nothing carried over. If the skill lacks it, add a suggestion to the skill-suggestions file — `skill-suggestions.md` in the working directory unless the owner names another location — each with: where it would go, suggested wording, where it applies, where it does not, and its source ids. When the term's requirement contradicts another term's, add a row to that file's conflict table, written as a default plus the condition that switches it.
 
 The skill itself is the owner's to edit. Suggestions only.
 
@@ -66,7 +66,7 @@ Done when the owner has approved this plan.
 
 First rewrite each authoritative record with `memory_update`. Read it with `get_memory_by_id` immediately before, and pass its `revision` as `expected_revision`; every supersede bumps the revision, so re-read after each conflict. Verify every number, date and quotation against its original (file, portal, sent mail) before writing it: a figure copied from an older record carries that record's mistakes. An edit moves a hand-written record's `metadata.text_author` time to the edit, so keep the earlier time in the pass log.
 
-Then delete the approved disposable crystals, before any source record is superseded, and only from a session on this machine that has verified their edges from `/agent/evolves`: call `memory_delete` on each id in the approved list, a crystal that cites another id on the list before the one it cites, and read it back with `get_memory_by_id` until it returns not found. A session that cannot read `/agent/evolves` (MCP only, or Cloud) calls no `memory_delete`: it hands its delete-candidate list to a session on this machine, which reads each crystal live again before deleting it. Of the active crystals that remain, the authoritative ones stay; each other one is not disposable, so supersede it into its named record with the call below and delete none. A disposable crystal's own `EVOLVES` edges go with it when it is deleted, and `memory_evolves_revise` refuses a pair whose other record is archived or deprecated, so release before the deletion only the edges that call accepts.
+Then delete the approved disposable crystals, before any source record is superseded, and only from a session with direct REST access that has verified their edges from `/agent/evolves`: call `memory_delete` on each id in the approved list, a crystal that cites another id on the list before the one it cites, and read it back with `get_memory_by_id` until it returns not found. A session that cannot read `/agent/evolves` (MCP only, or Cloud) calls no `memory_delete`: it hands its delete-candidate list to a session with direct REST access, which reads each crystal live again before deleting it. Of the active crystals that remain, the authoritative ones stay; each other one is not disposable, so supersede it into its named record with the call below and delete none. A disposable crystal's own `EVOLVES` edges go with it when it is deleted, and `memory_evolves_revise` refuses a pair whose other record is archived or deprecated, so release before the deletion only the edges that call accepts.
 
 Then supersede each process record: `memory_evolves_revise` with `memory_ids` (exactly two), `decision: keep_memory`, `authoritative_memory_id`, as a dry run; read both contents in the dry run to confirm nothing unique is lost; then apply with `dry_run: false` and the returned `plan_id`. Leave `reason` empty. Run about five pairs in parallel.
 
@@ -82,7 +82,7 @@ Done when the owner has decided every unseen record, or chosen to leave them for
 
 ### 7. Log the pass
 
-In the host's notes, record the term, the authoritative ids, the superseded count, records left for the cross-term pass, and any correction the owner made. The next pass starts from this log.
+In the pass log — `converge-log.md` beside the skill-suggestions file unless the owner names another location — record the term, the authoritative ids, the superseded count, records left for the cross-term pass, and any correction the owner made. The next pass starts from this log.
 
 ## Writing an authoritative record
 

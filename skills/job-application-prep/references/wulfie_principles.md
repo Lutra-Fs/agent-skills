@@ -1,6 +1,6 @@
-# CV and Cover Letter Principles (Wulfie Bain)
+# CV and Cover Letter Principles
 
-Apply these principles when drafting and trimming CV and cover letter content.
+Apply these principles when drafting and trimming CV and cover letter content. They distill publicly shared CV and hiring advice (Wulfie Bain); the domain guide's length rule and the user's own wording take precedence.
 
 ## Core Goal
 

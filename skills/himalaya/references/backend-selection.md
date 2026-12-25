@@ -21,6 +21,11 @@ At v2.2.1 (`SOURCES.md`), `auto` selects the first configured, compiled storage 
 
 Pin the backend throughout any ID-based operation.
 
-## Local Fastmail route
+## Fastmail routes
 
-Keep the owner's 2026-09-23 decision: JMAP disabled, IMAP storage plus SMTP submission. Use `-b imap` for reads, reply source fetches, and Sent archival; use `-b smtp` for submission. Re-enabling JMAP requires an explicit configuration request and validation against the installed revision.
+Fastmail serves both IMAP+SMTP and JMAP; the configured account decides which route applies.
+
+- **IMAP+SMTP route** (`imap.*` + `smtp.*`, no `jmap.*`): use `-b imap` for reads, reply source fetches, and Sent archival, and `-b smtp` for submission. Submission and archival are separate steps; follow [message-composition.md](message-composition.md#submit-once-then-archive).
+- **JMAP route** (`jmap.*`): submission is native and the adapter imports a draft before `EmailSubmission/set`, so the two-step procedure does not apply; verify the provider's own Sent-copy behavior.
+
+Switching an existing account between routes is a configuration change: it needs an explicit request and validation against the installed revision.

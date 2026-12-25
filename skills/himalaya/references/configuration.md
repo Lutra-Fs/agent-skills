@@ -31,9 +31,9 @@ For explicit STARTTLS, use `imap://…:143` or `smtp://…:587` and set the resp
 
 OAuth token providers have the same command form, for example `imap.sasl.xoauth2.token.command = ["ortie", "token", "show", "-a", "gmail"]`, with `imap.sasl.xoauth2.username` set to the account address. Verify `ortie` and its configuration before use. Route its token output directly to Himalaya. Use the provider's approved OAuth client and scopes, and start browser authorization only as part of an authorized setup.
 
-## Existing local Fastmail account
+## Fastmail account example
 
-This example shows the local layout with placeholder identity. The active routing policy lives in [backend-selection.md](backend-selection.md):
+Fastmail offers IMAP, SMTP, and JMAP; configure one route per account as [backend-selection.md](backend-selection.md#fastmail-routes) decides. Credential fields follow [Credentials and TLS](#credentials-and-tls) with the account's own `authcid` and keychain entries; they are not repeated here.
 
 ```toml
 [accounts.fastmail]
@@ -44,18 +44,15 @@ mailbox.alias.sent = "Sent"
 mailbox.alias.drafts = "Drafts"
 mailbox.alias.trash = "Trash"
 
+# IMAP + SMTP route (leave jmap.* absent):
 imap.server = "imaps://imap.fastmail.com:993"
-imap.sasl.plain.authcid = "user@fastmail.com"
-imap.sasl.plain.passwd.command = ["security", "find-generic-password", "-a", "fastmail", "-s", "himalaya-fastmail", "-w"]
-
 smtp.server = "smtps://smtp.fastmail.com:465"
-smtp.sasl.plain.authcid = "user@fastmail.com"
-smtp.sasl.plain.passwd.command = ["security", "find-generic-password", "-a", "fastmail", "-s", "himalaya-fastmail", "-w"]
+
+# Or the JMAP route instead of imap.* and smtp.*:
+# jmap.server = "<Fastmail's documented JMAP session URL>"
 ```
 
-Leave `jmap.*` commented or absent for this account unless the owner explicitly requests revalidation and re-enabling.
-
-## Optional JMAP setup for another authorized account
+## JMAP setup
 
 ```toml
 jmap.server = "https://provider.example/jmap/session"

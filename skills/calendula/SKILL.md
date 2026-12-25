@@ -17,12 +17,12 @@ CLI interface for calendars, events, and VTODOs. Keep target collection, time zo
 
 ## Preflight and reads
 
-Use `~/.local/bin/calendula` in scripts and scheduled runs. Check `--version` and `<subcommand> --help` whenever flags or binary behavior are uncertain; install or reconfigure only when explicitly requested. Maintenance baseline lives in `SOURCES.md`.
+Use `calendula` (on `PATH`) in scripts and scheduled runs. Check `--version` and `<subcommand> --help` whenever flags or binary behavior are uncertain; install or reconfigure only when explicitly requested. Maintenance baseline lives in `SOURCES.md`.
 
 ```bash
-~/.local/bin/calendula calendar list --json
-~/.local/bin/calendula event list -k <CAL-ID> --from YYYY-MM-DD --to YYYY-MM-DD --json
-~/.local/bin/calendula todo list -k <LIST-ID> --json
+calendula calendar list --json
+calendula event list -k <CAL-ID> --from YYYY-MM-DD --to YYYY-MM-DD --json
+calendula todo list -k <LIST-ID> --json
 ```
 
 - **Collection routing:** Verify exact collection IDs and ownership boundaries via `calendula` list commands together with any user-provided routing notes or memory (for example, distinguishing personal vs. shared/partner calendars before raising conflict warnings or reminders), then pass the exact collection ID (similar names can have different owners or sharing rules).
@@ -35,7 +35,7 @@ Use `~/.local/bin/calendula` in scripts and scheduled runs. Check `--version` an
 Read [`references/write-contract.md`](references/write-contract.md) before any create/update or after a failed/uncertain write (covers complete-resource replacement, ETag handling, stdin/file payloads, UID reconciliation, and failure classes). For new VTODO lists or interrupted cross-collection moves, read [`references/fastmail-collections.md`](references/fastmail-collections.md).
 
 1. Resolve exact collection ID, owner, and intended time from the source notice.
-2. Keep personal VEVENT bodies minimal (`SUMMARY`, time, `LOCATION`); you MUST NOT put prep notes, scripts, or checklists into `DESCRIPTION` unless explicitly requested (source-notice daily access windows on multi-day events remain allowed per `Dates and reminders`).
+2. Keep personal VEVENT bodies minimal (`SUMMARY`, time, `LOCATION`). You SHOULD keep prep notes, scripts, and checklists out of `DESCRIPTION`, because notifications and other calendar readers surface that text; add them only on explicit request (source-notice daily access windows on multi-day events remain allowed per `Dates and reminders`).
 3. Follow [`references/write-contract.md`](references/write-contract.md) for complete-resource payloads, ETags, and retries. On uncertain writes, you MUST retain the original `UID` (generating a new `UID` creates duplicate server objects on retry).
 4. Re-read the resource or collection from the remote backend and verify `UID` plus changed fields before reporting completion.
 

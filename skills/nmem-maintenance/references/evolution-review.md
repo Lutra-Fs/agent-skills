@@ -6,7 +6,7 @@ Read after the pass types in `SKILL.md`. This file covers the lane that resolves
 
 Two CLI commands answer different questions. `nmem --json feed inbox` is one bounded view of the review queues and Memory Health; it lists `person_only_review_ids`, which stay with the owner, and a `commands` block of entry points. `nmem --json feed reviews --limit N --offset M` is the pager: one page of `events` with `total`, `has_more`, and `journal_incomplete`. Among the entry points, `feed catchup` and `kg-repair --run` start background work, so they are writes.
 
-A snapshot of the store ages from the moment it is taken, and every classification built on it ages with it. On 2026-11-24 a snapshot taken before a repair was used to bucket edges afterwards: 116 edges filed as "blocked by an archived endpoint" had two active endpoints, because the records on the far side had never been non-active — they were missing from the snapshot for another reason. A bucket is only as good as the lifecycle read it rests on; before an edge is reported as blocked, both endpoints are read live (`nmem fs cat`), and the report says which read each classification came from.
+A snapshot of the store ages from the moment it is taken, and every classification built on it ages with it. In one repair a snapshot taken beforehand was used to bucket edges afterwards: a bucket of edges filed as "blocked by an archived endpoint" had two active endpoints, because the records on the far side had never been non-active — they were missing from the snapshot for another reason. A bucket is only as good as the lifecycle read it rests on; before an edge is reported as blocked, both endpoints are read live (`nmem fs cat`), and the report says which read each classification came from.
 
 Keep one entry per event, not per pair: its ID, `event_type`, and `metadata.flag_type` where present; every ID in `related_memory_ids`; and `review.allowed_actions`, `recommended_action`, and `expires_at`. Two events can share endpoints and still need different decisions, so an endpoint's record is read once and reused while the dispositions stay per event.
 
@@ -29,16 +29,16 @@ For every record an event names:
 | Looks like | Check first | Example |
 |---|---|---|
 | **Scope split** — a whole design versus one mode of it | Whether each record describes the whole or a part | "Feature X is core" versus "mode Y skips X" |
-| **Subject split** — the same words about different people, projects, or clients | Who or what each record is about | The owner left a course; a partner still studies it |
+| **Subject split** — the same words about different people, projects, or clients | Who or what each record is about | One person finished a course; a collaborator is still taking it |
 | **Gate split** — two thresholds or timelines | Whether each is a different requirement | six-month approval versus 50% conditional |
 | **Layer split** — a headline rule versus an exception, or a marker's view versus a student's view | Audience and binding force of each | word count for an outline versus Part A's allocation |
 | **Condition split** — it worked and it failed | The operating conditions of each observation | capture in the same Space versus across Spaces |
 | **Progression** — a plan and its outcome | Whether the later record completes the earlier | planned uninstall versus verified uninstall |
 | **Correction** — an old value and a new one | Whether the same record was fixed | a diagram's figure corrected after checking |
-| **Status versus path** — what someone is now versus where they are heading | Current status, or the route | pre-service teacher versus the teaching pathway |
+| **Status versus path** — what someone is now versus where they are heading | Current status, or the route | a trainee role versus the career it leads to |
 | **Observation versus durable fact** — a reading and a standing value | Whether the newer record is a point-in-time measurement | a live GPS fix versus the recorded home |
 
-Each row is a pattern with one example from the owner's store; the current facts live in Mem. Present each pair by layer, never as one old-versus-new story: full IDs, historical and current role, the exact conflicting claim, the relevant EVOLVES path, the evidence, and the proposed differences — body, graph, and Timeline action kept apart.
+Each row is a pattern with one illustrative example; the current facts live in Mem. Present each pair by layer, never as one old-versus-new story: full IDs, historical and current role, the exact conflicting claim, the relevant EVOLVES path, the evidence, and the proposed differences — body, graph, and Timeline action kept apart.
 
 ## Attribution, type, and grounding
 
@@ -68,7 +68,7 @@ A row's `dispositions` lists every token it needs: one event can call for a body
 
 A relationship that validates a claim does not decide either record's lifecycle. Different observations under different conditions both hold. A plan followed by its completion is progression. Similarity scores and matching titles find candidates; they decide nothing.
 
-Read the edge's own `reason` before judging the relation. Among 324 `challenges` edges read on 2026-11-24, 209 carried a reason that named another relation — 124 said `enriches`, 34 `confirms`, 51 `replaces` — so most stored contradictions are a relation the detector mislabelled, not a pair it mismatched. The pair surface can turn `challenges` into `confirms` and nothing else: `--relation` accepts those two, so an edge that should be `enriches` is left as it is and reported, because `confirms` and `enriches` are different claims. A self-loop (`A` challenges `A`) is refused with `422 memory_ids must contain exactly two distinct IDs` and is reported the same way.
+Read the edge's own `reason` before judging the relation. In one pass over the stored `challenges` edges, most carried a reason that named another relation — `enriches`, `confirms`, or `replaces` — so most stored contradictions are a relation the detector mislabelled, not a pair it mismatched. The pair surface can turn `challenges` into `confirms` and nothing else: `--relation` accepts those two, so an edge that should be `enriches` is left as it is and reported, because `confirms` and `enriches` are different claims. A self-loop (`A` challenges `A`) is refused with `422 memory_ids must contain exactly two distinct IDs` and is reported the same way.
 
 An edge written by `user_action` is the owner's own decision from a review; a rule of thumb does not revise it.
 
@@ -122,7 +122,7 @@ Before applying `mark-unrelated` on a pair, list every incoming `replaces` edge 
 
 On `409`, a changed body or edge, or a stale plan, read fresh evidence and review a fresh plan. After an unknown outcome, read live state and receipts before retrying: an idempotent replay can return an earlier decision that differs from the requested one, and the report keeps the original receipt.
 
-A graph action propagates labels to the endpoint it keeps. One kept record grew from five labels to fourteen as three reviews resolved into it, and the second review naming that endpoint returned `409` because the first had changed it. After each applied action, read the kept endpoint's labels and reconcile them under the owner's Rule, and preview a sibling review afresh instead of reusing its earlier plan.
+A graph action propagates labels to the endpoint it keeps. In one pass a kept record accumulated labels as several reviews resolved into it, and the second review naming that endpoint returned `409` because the first had changed it. After each applied action, read the kept endpoint's labels and reconcile them under the owner's Rule, and preview a sibling review afresh instead of reusing its earlier plan.
 
 ## Verify, then close
 

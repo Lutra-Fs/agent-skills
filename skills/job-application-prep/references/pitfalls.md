@@ -4,7 +4,7 @@ Consult this reference when handling ambiguous facts, supervisory scope, or sect
 
 | Pattern | Resolution Rule |
 |---|---|
-| External model fabricates contact info, pay rates, or closing dates | Copy contact details only from `nmem` or user-confirmed CVs. Verify external pay rates (e.g., award vs. take-home) and deadlines against primary employer or award sources. |
+| External model fabricates contact info, pay rates, or closing dates | Copy contact details only from the user's confirmed notes, CV, or memory store. Verify external pay rates (e.g., award vs. take-home) and deadlines against primary employer or award sources. |
 | Unverified strength modifiers (e.g., `flexible` -> `fully flexible`) | Preserve the exact qualifier strength stated by the user. |
 | Time-window extrapolation (e.g., seasonal availability -> permanent) | Bind availability statements to the explicit date window confirmed by the user. |
 | Ambiguous supervisory responsibility in placements or internships | Avoid overclaiming sole legal responsibility (e.g., `solely responsible`) and avoid deleting genuine classroom/team independence. Ask the user about actual supervision levels before finalizing independence phrasing. |

@@ -5,7 +5,7 @@ Observed local Fastmail behaviors; apply before a Fastmail collection write or c
 - New VTODO-bearing lists needed explicit component support at creation:
 
 ```bash
-~/.local/bin/calendula caldav create <LIST-ID> -d "<Name>" --component VTODO --component VEVENT --json
+calendula caldav create <LIST-ID> -d "<Name>" --component VTODO --component VEVENT --json
 ```
 
 - Check `caldav list --json` for `VTODO` in the target's `components` before writing todos there (an empty `components` array means the server declares no restriction). The shared `calendar create` command at v0.2.0 has no `--component` selector.

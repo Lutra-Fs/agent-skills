@@ -10,7 +10,7 @@ Use this guide when the JD targets retail, hospitality, customer service, or sea
 
 ## CV Structure and Length
 
-- **Target length**: 1 page (`expected_pages = 1` in `scripts/build_cv.sh`).
+- **Target length**: 1 page. Pass `1` as the fourth argument to `<SKILL_ROOT>/scripts/build_cv.sh` (its default), or `any` to skip the page-count check.
 - **Top clearances block**: Lead with full working rights, WWCC (if youth/school-facing), and First Aid.
 - **Domain translation**: Translate technical or academic experience into customer-facing reliability (e.g., explaining technical concepts clearly, staying organized during peak periods, learning POS and inventory systems quickly).
 - **Availability and commute**: State the exact confirmed availability days, date window, and local commute proximity in both Profile and Skills & Availability.

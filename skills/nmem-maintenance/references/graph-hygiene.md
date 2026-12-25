@@ -14,7 +14,7 @@ Reuse existing labels, at most five under the owner's Rule. Existing names are v
 
 A label merge (`nmem labels merge`) previews and applies the exact plan with `--apply <PLAN_ID>`.
 
-`nmem memories update <id> -l` and `--labels` take label names. An API label id passed as a name, such as `label_work`, creates a second label literally called `label_work` (id `label_label_work`), and repeating the mistake compounds the prefix; on 2026-09-11 that left 264 polluted labels across 76 records. Resolve ids to names before a batch and read `labels` back after it. The MCP `memory_add` takes `labels` as one string and echoes it back inside `assigned_labels`; judge an assignment by the memory's `labels`, read back.
+`nmem memories update <id> -l` and `--labels` take label names. An API label id passed as a name, such as `label_work`, creates a second label literally called `label_work` (id `label_label_work`), and repeating the mistake compounds the prefix; one batch left hundreds of polluted labels across dozens of records. Resolve ids to names before a batch and read `labels` back after it. The MCP `memory_add` takes `labels` as one string and echoes it back inside `assigned_labels`; judge an assignment by the memory's `labels`, read back.
 
 ### Cleaning the label vocabulary
 

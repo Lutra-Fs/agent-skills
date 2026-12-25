@@ -29,10 +29,10 @@ Use the generated instructions for command discovery, verifying every command an
 - **`info` cadence:** Run `info` at task start, before a sensitive mutation when identity is uncertain, and after an auth error; skip before routine reads.
 - **One-shot PAT handling:** Read the PAT once at initial `login` via `read -s` and immediately `unset` it; subsequent calls use the session directory. If the agent session is missing or expired, stop and ask the Owner to re-authenticate; you MUST NOT fall back to the owner's default session.
 - **Zero secret disclosure:** You MUST NOT place a PAT or resolved secret in prompts, tool arguments, shell history, chat output, or captured stdout. Because agent creation and renewal print the token once, you MUST NOT run them through a tool that captures stdout. Omit secret values completely from reports instead of partially redacting them.
-- **Minimal disclosure:** You MUST NOT dump full vault, share, item, or token payloads; return only the metadata needed for the user's task.
+- **Minimal disclosure:** You MUST NOT dump full vault, share, item, or token payloads, because a full payload puts secrets the task never needed in front of the model; return only the metadata needed for the user's task.
 - **Least-privilege grants:** Grant a single item over a whole vault and `viewer` over `editor`/`manager` whenever possible; use stable IDs when names collide.
 - **Audit reason:** Pass a concrete, task-specific `PROTON_PASS_AGENT_REASON` for every audited agent operation (audited only in an agent session).
-- **Consuming secrets:** Prefer `pass-cli run` for non-interactive processes reading secrets from env vars; pass only required `pass://` references, verify the PAT is unset, and exclude the PAT from dotenv files. Use `item view` only when trusted consuming code captures stdout directly; you MUST NOT return `item view` secret output to the model.
+- **Consuming secrets:** Prefer `pass-cli run` for non-interactive processes reading secrets from env vars; pass only required `pass://` references, verify the PAT is unset, and exclude the PAT from dotenv files. Use `item view` only when trusted consuming code captures stdout directly; you MUST NOT return `item view` secret output to the model, because anything the model reads lands in the conversation's context and logs.
 - **Masking caveat:** `pass-cli run` masks child stdout/stderr as defense in depth only — resolved values shorter than 5 characters are omitted from masking.
 
 ## Authorization, recovery, and CLI quirks
